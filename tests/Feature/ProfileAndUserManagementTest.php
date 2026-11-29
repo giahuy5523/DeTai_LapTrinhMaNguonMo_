@@ -54,6 +54,42 @@ class ProfileAndUserManagementTest extends TestCase
         $this->assertTrue(Hash::check('new-password', $user->fresh()->password));
     }
 
+    public function test_profile_rejects_passwords_outside_bcrypt_limits_without_changing_account(): void
+    {
+        $user = User::factory()->create(['password' => 'old-password']);
+        $originalHash = $user->password;
+        $this->actingAs($user);
+
+        foreach ([str_repeat('a', 73), str_repeat('é', 37), "valid-pass\0word"] as $password) {
+            $this->from(route('profile.edit'))->put(route('profile.update'), [
+                'name' => 'Should not be saved', 'email' => $user->email,
+                'current_password' => 'old-password',
+                'password' => $password, 'password_confirmation' => $password,
+            ])->assertRedirect(route('profile.edit'))->assertSessionHasErrors('password');
+
+            $this->assertSame($originalHash, $user->fresh()->password);
+            $this->assertNotSame('Should not be saved', $user->fresh()->name);
+        }
+    }
+
+    public function test_profile_accepts_72_byte_passwords_that_can_be_used_to_log_in(): void
+    {
+        foreach ([str_repeat('a', 72), str_repeat('é', 36)] as $password) {
+            $user = User::factory()->create(['password' => 'old-password']);
+            $this->actingAs($user)->put(route('profile.update'), [
+                'name' => $user->name, 'email' => $user->email,
+                'current_password' => 'old-password',
+                'password' => $password, 'password_confirmation' => $password,
+            ])->assertSessionHasNoErrors();
+
+            $this->assertTrue(Hash::check($password, $user->fresh()->password));
+            $this->post(route('logout'));
+            $this->post(route('login'), ['email' => $user->email, 'password' => $password])
+                ->assertSessionHasNoErrors();
+            $this->assertAuthenticatedAs($user);
+            $this->post(route('logout'));
+        }
+    }
     public function test_customer_cannot_access_user_management_and_admin_can_manage_roles(): void
     {
         $target = User::factory()->create(['role' => 'customer']);
