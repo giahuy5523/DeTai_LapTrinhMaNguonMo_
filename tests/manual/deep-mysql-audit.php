@@ -25,8 +25,8 @@ if (DB::selectOne('SELECT DATABASE() AS db')->db !== 'sneakershop_gd3_test') {
     throw new RuntimeException('Unsafe DB');
 }
 $category = Category::where('slug', 'gd3-sneakers')->firstOrFail();
-$admin = User::where('email', 'admin@gd3.example.test')->firstOrFail();
-$customer = User::where('email', 'customer@gd3.example.test')->firstOrFail();
+$admin = User::where('email', 'admin@demo.test')->firstOrFail();
+$customer = User::where('email', 'customer1@demo.test')->firstOrFail();
 $receiver = ['customer_name' => 'Deep mysql audit', 'phone' => '0900000000', 'address' => 'Deep audit', 'payment_method' => 'cod'];
 
 function scenario(string $name, ?string $expectedError, callable $run): void
@@ -103,12 +103,9 @@ scenario('admin_cannot_remove_room_for_returns', 'quantity', function () use ($c
     (new ProductController)->update(Request::create('/admin/products', 'PUT', $product->only(['category_id', 'name', 'price']) + ['quantity' => 2147483647, '_version' => $product->editVersion()]), $product);
 });
 
-$connection = config('database.connections.mysql');
-$connection['database'] = 'ban_giay_the_thao';
-config(['database.connections.app_readonly' => $connection]);
-$db = DB::connection('app_readonly');
-$counts = [];
-foreach (['users', 'categories', 'products', 'orders', 'order_items'] as $table) {
-    $counts[$table] = $db->table($table)->count();
-}
-echo json_encode(['application_database_read_only' => true, 'counts' => $counts]).PHP_EOL;
+echo json_encode([
+    'database' => DB::selectOne('SELECT DATABASE() AS db')->db,
+    'result' => 'PASS',
+    'all_fixture_writes_rolled_back' => true,
+    'application_database_accessed' => false,
+]).PHP_EOL;

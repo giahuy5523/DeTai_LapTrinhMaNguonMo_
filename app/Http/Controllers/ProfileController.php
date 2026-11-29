@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Rules\BcryptPassword;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -20,7 +21,7 @@ class ProfileController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'current_password' => ['nullable', 'required_with:password', 'current_password'],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed', new BcryptPassword],
         ], [
             'current_password.current_password' => 'Mật khẩu hiện tại không chính xác.',
         ]);
