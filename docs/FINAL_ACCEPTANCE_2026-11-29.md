@@ -11,7 +11,7 @@ Nền code: develop `749a5721e89ca70821826522acc0580f874d1bb9` cùng bản sửa
 
 - Profile dùng chung BcryptPassword: từ chối mật khẩu trên 72 byte hoặc chứa NUL.
 - Test hồi quy ASCII/Unicode tại biên 72/73 byte, giữ nguyên tài khoản khi validation lỗi và đăng nhập sau đổi hợp lệ.
-- Đồng bộ content-hash composer.lock, không đổi phiên bản dependency.
+- CI xác định composer.lock gốc hợp lệ với Composer 2.11.3. Cảnh báo local do Composer 2.9 dùng cách tính hash khác; đã trả lock về hash gốc và xác minh bằng Composer 2.11.3, không đổi dependency.
 - deep-mysql-audit chỉ dùng schema demo; bỏ kết nối đọc database ứng dụng thật.
 
 ## Bằng chứng đã chạy
@@ -19,7 +19,7 @@ Nền code: develop `749a5721e89ca70821826522acc0580f874d1bb9` cùng bản sửa
 | Hạng mục | Kết quả |
 | --- | --- |
 | PHPUnit SQLite memory | 197 tests / 4437 assertions, PASS |
-| Composer validate, platform requirements | PASS |
+| Composer 2.11.3 validate, platform requirements | PASS |
 | Composer audit | Không có advisory hoặc abandoned package được báo |
 | MySQL 8.4.3 checkout/hủy đồng thời | 3 vòng, mỗi vòng một chấp nhận + một từ chối, hoàn kho đúng một lần |
 | Sáu ca biên MySQL | PASS; rollback fixture; không kết nối DB ứng dụng |
