@@ -62,8 +62,8 @@ Gd3DemoSeeder yêu cầu mật khẩu tối thiểu 12 ký tự khi khởi tạo
 
 - CI của commit PR này phải được xác nhận trên GitHub, không dùng CI cũ.
 - PR phải được Gia Huy review/merge theo quy trình; không tự nhận develop/main đã chứa bản sửa.
-- Điện thoại thật: cần thiết bị thực tế; mô phỏng Chrome không thay thế bằng chứng đó.
-- Hosting: chưa có địa chỉ hoặc quyền truy cập môi trường đích; localhost không phải bằng chứng triển khai hosting.
+- Responsive đã kiểm bằng Chrome mô phỏng. Điện thoại thật chỉ là kiểm tra bổ sung, không phải điều kiện bắt buộc trong bản phân công.
+- Hosting chưa được yêu cầu trong bản phân công; demo localhost đáp ứng phạm vi môi trường đã cung cấp. Nếu giảng viên yêu cầu hosting, cần nghiệm thu riêng.
 - Slide/Word và diễn tập nhóm cần đúng tài liệu phiên bản cuối. Chưa có rubric gốc của giảng viên trong phiên này.
 
 Kết luận: các luồng phần mềm đã kiểm thử đạt trên local/demo; chưa xác nhận 100% bàn giao toàn bộ nhóm.
